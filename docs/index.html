@@ -1,331 +1,965 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#382b27">
-<title>Bizim Hikâyemiz 🤍</title>
-<style>
-:root{--brown:#4b2438;--navy:#542b50;--wine:#a83d69;--gold:#f2bfd2;--cream:#fff0f6;--blush:#f2a9c5}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at top,#8b456d,#281725 70%);color:var(--cream);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
-button{font:inherit;cursor:pointer;border:1px solid #c9a87588;background:linear-gradient(135deg,#a83d69,#542b50);color:#fff1df;padding:13px 20px;border-radius:999px;box-shadow:0 8px 24px #0005;transition:.25s}
-button:hover{transform:translateY(-2px);filter:brightness(1.15)}
-.hidden{display:none!important}.screen{min-height:100svh;display:grid;place-items:center;padding:28px 16px;text-align:center}.panel{width:min(760px,100%);padding:clamp(24px,5vw,48px);border:1px solid #c9a87566;border-radius:26px;background:linear-gradient(145deg,#642e50ed,#392342eF);box-shadow:0 25px 80px #0008;position:relative;overflow:hidden}
-h1,h2{font-weight:normal;color:#f5dfbd;text-shadow:0 0 18px #c9a87555}h1{font-size:clamp(2.1rem,7vw,4.6rem)}h2{font-size:clamp(1.7rem,5vw,2.7rem)}p{line-height:1.8;font-size:1.08rem}.gold{color:#e4c18a}.muted{color:#d4c2ae}.eyebrow{letter-spacing:.25em;text-transform:uppercase;color:#d5b98e;font: .72rem Arial,sans-serif}
-input{width:min(300px,100%);padding:14px;border-radius:14px;border:1px solid #c9a87588;background:#321d30;color:white;text-align:center;font-size:1.1rem;margin:12px}
-nav{position:sticky;top:0;z-index:5;background:#321d30ef;border-bottom:1px solid #c9a87555;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;gap:10px;backdrop-filter:blur(12px)}
-nav strong{color:#e4c18a;font-weight:normal}nav button{padding:9px 13px;font: .8rem Arial,sans-serif}
-#musicStatus{font: .75rem Arial,sans-serif;color:#d9c5ab}
-main{max-width:900px;margin:auto;padding:20px 14px 80px}.section{margin:28px 0;padding:clamp(22px,5vw,42px);border:1px solid #c9a87555;border-radius:24px;background:linear-gradient(145deg,#642e50ed,#392342eF);box-shadow:0 18px 50px #0005;position:relative;overflow:hidden;animation:rise .8s both}
-.section h2{text-align:center}.section p{white-space:pre-line}.center{text-align:center}.counter{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:24px 0}.counter div{min-width:80px;padding:14px 10px;border-radius:15px;background:#321d30;border:1px solid #f2bfd288}.counter b{display:block;font-size:1.7rem;color:#e7c58e}.counter small{font: .7rem Arial,sans-serif;color:#d8c4ab}
-.photo{min-height:170px;margin:18px auto;padding:24px;max-width:440px;border:9px solid #eadbc4;border-bottom-width:35px;background:linear-gradient(135deg,#59463d,#26344a);transform:rotate(-1.5deg);box-shadow:0 12px 30px #0007;display:grid;place-items:center;color:#f1e7d8;text-align:center}.photo input{font-size:.8rem}.photo img{max-width:100%;max-height:320px;object-fit:cover}.photo small{color:#f1e7d8}
-.letter{font-size:1.08rem}.reveal{opacity:0;transform:translateY(15px);animation:rise .8s forwards}.heart{color:#e8b6b8;text-shadow:0 0 16px #d67d8c;display:inline-block;animation:pulse 1.8s infinite}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.tile{padding:18px;border-radius:16px;background:#321d30cc;border:1px solid #f2bfd288;text-align:center}
-.popup{position:fixed;inset:auto 14px 20px;z-index:10;margin:auto;max-width:500px;background:#f0e3d1;color:#382b27;border-radius:20px;padding:24px;text-align:center;box-shadow:0 15px 60px #000a;animation:rise .5s}.popup p{font-size:1rem}.spark{position:fixed;pointer-events:none;z-index:9;animation:fall 5s linear forwards;font-size:22px}
-.progress{height:7px;background:#ffffff20;border-radius:9px;overflow:hidden;margin:18px 0}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#b99a73,#f5dfbd);transition:.3s}
-footer{text-align:center;color:#c8b39c;padding:30px;font-size:.85rem}
-@keyframes rise{to{opacity:1;transform:translateY(0)}}@keyframes pulse{50%{transform:scale(1.25)}}@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
-.memory-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:20px}.memory-card{margin:0;padding:10px 10px 16px;background:#fff0f6;color:#542b50;border-radius:18px;box-shadow:0 12px 28px #0005;transform:rotate(-1deg);animation:rise .8s both}.memory-card:nth-child(even){transform:rotate(1deg)}.memory-card img{display:block;width:100%;height:280px;object-fit:cover;border-radius:12px}.memory-card figcaption{text-align:center;padding:12px 4px 0;font-size:.95rem}.couple-gallery .memory-card img{height:340px;object-fit:contain;background:#241827}.section:nth-of-type(odd){border-color:#f2a9c588}.section:nth-of-type(even){border-color:#e8c4dd88}
-@media(max-width:520px){nav{flex-wrap:wrap}nav strong{font-size:.95rem}#musicStatus{order:3;width:100%;text-align:center}.memory-card img{height:240px}.couple-gallery .memory-card img{height:280px}.section{margin:18px 0;padding:22px 17px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
-</style>
-</head>
-<body>
-<section id="welcome" class="screen">
- <div class="panel">
-  <div class="eyebrow">Sadece sana ait küçük bir evren</div>
-  <h1>Ayşe Şevval</h1>
-  <p>Bu siteyi senin için özel hazırladım.<br><span class="gold">Her sayfasında sana ait bir duygum var.</span> 🤍</p>
-  <button id="enterBtn">Hikâyemize gir ♥️</button>
- </div>
-</section>
-<section id="gate" class="screen hidden">
- <div class="panel"><div class="eyebrow">Küçük bir hatırlama oyunu</div><h2>Bizim özel günümüz…</h2>
- <p>Takvimde sıradan bir gün gibi görünebilir... Ama bizim hikâyemizin resmen başladığı, iki kişinin birbirine bir şans verdiği o özel günü hatırla. ❤️</p>
- <input id="password" placeholder="GG.AA.YYYY" inputmode="numeric" aria-label="Şifre"><br>
- <button id="unlock">Kapıyı aç 🤍</button><p id="gateError" class="gold"></p></div>
-</section>
-<div id="site" class="hidden">
-<nav><strong>Bizim Hikâyemiz 🤍</strong><span id="musicStatus">Müzik: ilk dokunuşta başlayacak</span><button id="musicToggle">♫ Müziği başlat</button></nav>
-<main>
-<section class="section center"><div class="eyebrow">Birlikte geçen zaman</div><h2>10.12.2026'dan beri…</h2><div class="counter" id="counter"></div><p class="muted">Her saniyesi ayrı bir anı. ❤️</p></section>
-<section class="section"><div class="eyebrow">Birlikte çekildiğimiz fotoğraflar</div><h2>Anılarımız 🤍</h2><div class="memory-gallery couple-gallery"><figure class="memory-card"><img src="ayse_sevval_cift_1_4.png" alt="Birlikte çekildiğiniz ilk anı" loading="lazy"><figcaption>Birlikte biriktirdiğimiz güzel anılardan biri 🤍</figcaption></figure><figure class="memory-card"><img src="ayse_sevval_cift_2_3-2.png" alt="Birlikte çekildiğiniz ikinci anı" loading="lazy"><figcaption>Yan yana olamasak da aynı hikâyedeyiz 💗</figcaption></figure><figure class="memory-card"><img src="ayse_sevval_siyah_beyaz_satafatli.jpg" alt="Siyah beyaz birlikte fotoğrafınız" loading="lazy"><figcaption>Bir fotoğrafa sığan kocaman bir anı 🖤</figcaption></figure></div></section><section class="section"><div class="eyebrow">Hikâyemizin başlangıcı</div><h2>Birbirimize açılan ilk sayfa 🤍</h2><p class="letter">Sen hayatıma girdiğinden beri bazı şeyler daha güzel hissettiriyor. Bazen bir mesajın, bazen sesin, bazen de sadece orada olduğunu bilmek yetiyor. Yanında kendim gibi olabildiğim, gülebildiğim ve içimin rahat ettiği bir yer gibisin.
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="#160f1b" name="theme-color"/>
+  <meta content="İki kişilik küçük bir evren: Bizim Hikâyemiz." name="description"/>
+  <title>
+   Bizim Hikâyemiz 🤍
+  </title>
+  <style>
+   :root{
+ --night:#100b17;--plum:#281629;--wine:#57243f;--rose:#bd6486;
+ --pink:#f2bfd0;--gold:#efd39d;--cream:#fff5ed;--muted:#d9c5ce;
+ --line:rgba(239,211,157,.38);--shadow:0 24px 70px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;color:var(--cream);font-family:Georgia,"Times New Roman",serif;
+ background:radial-gradient(ellipse at 12% 0%,#703750 0,transparent 34%),
+ radial-gradient(ellipse at 92% 18%,#42264e 0,transparent 35%),
+ radial-gradient(ellipse at 50% 100%,#321b31 0,transparent 45%),var(--night);
+ overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.18;
+ background-image:radial-gradient(#fff  .7px,transparent .9px);background-size:35px 35px}
+button,input{font:inherit}
+button{cursor:pointer;color:#fff8f1;border:1px solid rgba(239,211,157,.6);
+ background:linear-gradient(135deg,#b85b7e,#542545);padding:13px 20px;border-radius:999px;
+ box-shadow:0 9px 26px #0005;transition:transform .25s,filter .25s,box-shadow .25s}
+button:hover{transform:translateY(-3px);filter:brightness(1.12);box-shadow:0 14px 30px #0007}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.hidden{display:none!important}
+.screen{min-height:100svh;display:grid;place-items:center;padding:28px 16px;text-align:center;position:relative}
+.panel{width:min(780px,100%);padding:clamp(26px,6vw,60px);position:relative;overflow:hidden;
+ border:1px solid var(--line);border-radius:30px;background:linear-gradient(145deg,rgba(89,42,69,.96),rgba(29,19,36,.97));box-shadow:var(--shadow)}
+.panel:before,.section:before{content:"";position:absolute;inset:10px;border:1px solid rgba(239,211,157,.16);border-radius:22px;pointer-events:none}
+.eyebrow{font:.68rem Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3{font-weight:normal;color:#ffe8d1;text-shadow:0 0 24px rgba(239,211,157,.2)}
+h1{font-size:clamp(2.5rem,9vw,5.7rem);line-height:1.06;margin:18px 0}
+h2{font-size:clamp(1.7rem,5vw,2.75rem);line-height:1.16;margin:12px 0 18px}
+h3{font-size:1.25rem}
+p{font-size:1.04rem;line-height:1.85;color:#f6e8e6}
+.gold{color:var(--gold)}.muted{color:var(--muted)}
+.ornament{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--gold);margin:18px 0}
+.ornament:before,.ornament:after{content:"";height:1px;width:min(90px,20vw);background:linear-gradient(90deg,transparent,var(--gold))}
+.ornament:after{transform:rotate(180deg)}
+input{width:min(300px,100%);padding:14px;border-radius:14px;border:1px solid var(--line);background:#1d1422;color:white;text-align:center;font-size:1.05rem;margin:12px}
+nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 15px;background:rgba(19,14,25,.92);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+nav strong{font-weight:normal;color:var(--gold);letter-spacing:.04em}
+nav button{padding:9px 14px;font:.78rem Arial,sans-serif}
+#musicStatus{font:.72rem Arial,sans-serif;color:var(--muted);text-align:center}
+main{max-width:1000px;margin:auto;padding:18px 15px 80px}
+.section{position:relative;overflow:hidden;margin:28px 0;padding:clamp(25px,5vw,49px);border:1px solid var(--line);border-radius:27px;background:linear-gradient(145deg,rgba(74,37,64,.93),rgba(29,19,37,.96));box-shadow:var(--shadow);isolation:isolate}
+.section>*{position:relative;z-index:1}
+.section p{white-space:pre-line}
+.section:nth-child(4n+1){border-radius:8px 30px 8px 30px;background:linear-gradient(145deg,#54243fef,#211727f5)}
+.section:nth-child(4n+2){border-radius:30px;background:linear-gradient(145deg,#342447f5,#1c1728f5)}
+.section:nth-child(4n+3){border-radius:30px 8px 30px 8px;background:linear-gradient(145deg,#62324eef,#261b31f5)}
+.section:nth-child(4n){border-radius:22px;background:linear-gradient(145deg,#44263eef,#211927f7)}
+.section h2{text-align:center}
+.center{text-align:center}
+.counter{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:24px 0}
+.counter div{min-width:76px;padding:15px 12px;border:1px solid rgba(242,191,208,.35);border-radius:15px;background:#1b1424}
+.counter b{display:block;font:2rem Georgia,serif;color:var(--gold)}
+.counter small{font:.65rem Arial,sans-serif;letter-spacing:.13em;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:13px;margin:20px 0}
+.tile{padding:20px 16px;border:1px solid rgba(242,191,208,.3);border-radius:17px;background:linear-gradient(145deg,rgba(39,22,42,.96),rgba(62,31,57,.86));text-align:center;line-height:1.7}
+.tile button{margin-top:12px}
+.memory-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:22px}
+.memory-card{margin:0;padding:10px 10px 16px;background:#fff0f5;color:#542b50;border-radius:14px;box-shadow:0 14px 30px #0007;transform:rotate(-1deg);transition:transform .3s}
+.memory-card:nth-child(even){transform:rotate(1deg)}
+.memory-card:hover{transform:rotate(0) translateY(-5px)}
+.memory-card img{display:block;width:100%;height:270px;object-fit:cover;border-radius:8px;background:#261b2b}
+.memory-card figcaption{text-align:center;padding:12px 5px 0;font-size:.92rem;line-height:1.5}
+.couple-gallery .memory-card img{height:330px;object-fit:contain;background:#1b1421}
+.letter{font-size:1.07rem}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:25px auto;max-width:460px}
+.small-note{font:.78rem Arial,sans-serif;color:var(--muted);letter-spacing:.04em}
+.popup{position:fixed;inset:auto 14px 20px;z-index:60;margin:auto;max-width:520px;padding:24px;border-radius:20px;text-align:center;background:#fff0e8;color:#40263a;box-shadow:0 18px 65px #000b;animation:pop .35s}
+.popup p{color:#40263a}
+.popup button{margin-top:8px}
+.spark{position:fixed;pointer-events:none;z-index:55;animation:fall 5s linear forwards;font-size:22px}
+.progress{height:6px;background:#ffffff20;border-radius:9px;overflow:hidden;margin:20px auto;max-width:380px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--gold));transition:width .3s}
+footer{text-align:center;color:var(--muted);padding:30px 15px;font-size:.85rem}
+.heart{display:inline-block;color:#ffc5d8;text-shadow:0 0 20px #d67d8c;animation:pulse 1.8s infinite}
+.glow{box-shadow:0 0 0 1px #e9cc9866,0 0 35px #c86b9570}
+#universe{font-size:4rem;cursor:pointer;display:inline-block;padding:12px;user-select:none}
+#universe:focus-visible{outline:2px solid var(--gold);border-radius:50%}
+.choice{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:20px}
+.choice button{min-width:145px}
+#choiceResult{min-height:75px;margin-top:20px}
+#heartGame{min-width:190px}
+.section.reveal-in{animation:sectionReveal .75s both}
+.section.flash-choice{animation:choiceGlow 5s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{50%{transform:scale(1.18)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes shimmer{0%,100%{filter:drop-shadow(0 0 2px #f0b8ca)}50%{filter:drop-shadow(0 0 16px #f0b8ca)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+@keyframes wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+@keyframes zoom{0%{transform:scale(.75);opacity:0}35%{transform:scale(1.12);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes sparkle{0%,100%{opacity:.55;text-shadow:0 0 4px #fff}50%{opacity:1;text-shadow:0 0 25px #ffd9e7,0 0 45px #e9cc98}}
+@keyframes sectionReveal{from{opacity:.45;transform:translateY(24px) scale(.985);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+@keyframes choiceGlow{0%{filter:brightness(1)}12%{filter:brightness(1.55) saturate(1.3);box-shadow:0 0 0 2px #f2bfd0,0 0 55px #d67d8c}100%{filter:brightness(1);box-shadow:var(--shadow)}}
+@media(max-width:560px){nav{flex-wrap:wrap}nav strong{font-size:.9rem}#musicStatus{order:3;width:100%}.section{margin:19px 0;padding:25px 17px}.memory-card img{height:235px}.couple-gallery .memory-card img{height:275px}.counter div{min-width:68px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+
+/* ================================================================
+   EK TASARIM KATMANI — erişilebilirlik, gezinme ve fotoğraf görünümü
+   ================================================================ */
+:root { color-scheme: dark; }
+::selection { background: rgba(242,191,208,.35); color: #fff; }
+html { scroll-behavior: smooth; }
+body { min-height: 100vh; }
+button, a, input { -webkit-tap-highlight-color: transparent; }
+button:active { transform: scale(.97); }
+button:focus-visible { outline: 2px solid var(--gold); outline-offset: 5px; }
+img { max-width: 100%; }
+#site { animation: siteEnter .8s ease both; }
+@keyframes siteEnter { from { opacity: 0; } to { opacity: 1; } }
+.scroll-progress { position: fixed; inset: 0 auto auto 0; width: 0; height: 4px; z-index: 100; background: linear-gradient(90deg,var(--rose),var(--gold)); box-shadow: 0 0 14px #f2bfd0; }
+.back-top { position: fixed; right: 16px; bottom: 18px; z-index: 35; width: 48px; height: 48px; padding: 0; border-radius: 50%; opacity: 0; pointer-events: none; transform: translateY(12px); transition: .25s; }
+.back-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.lightbox { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 22px; background: rgba(7,4,10,.94); backdrop-filter: blur(12px); }
+.lightbox[hidden] { display: none; }
+.lightbox img { max-width: min(92vw,900px); max-height: 78vh; object-fit: contain; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 20px 80px #000; }
+.lightbox-caption { color: var(--cream); text-align: center; margin: 14px; }
+.lightbox-close { position: absolute; top: 16px; right: 16px; width: 46px; height: 46px; padding: 0; }
+.memory-card img { cursor: zoom-in; }
+.memory-card img:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+.section { scroll-margin-top: 90px; }
+.section .eyebrow { margin-bottom: 12px; }
+.section p + p { margin-top: 15px; }
+.tile { transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+.tile:hover { transform: translateY(-3px); border-color: rgba(239,211,157,.65); box-shadow: 0 12px 28px #0004; }
+.memory-card { cursor: default; }
+.memory-card figcaption { min-height: 2.4em; }
+#musicToggle { white-space: nowrap; }
+#musicStatus { min-height: 1.2em; }
+#password { letter-spacing: .08em; }
+#gateError { min-height: 1.5em; }
+#popup { max-height: min(70vh,420px); overflow: auto; }
+#popup button { min-width: 120px; }
+.choice button { min-height: 48px; }
+.counter { align-items: stretch; }
+.counter div { display: grid; align-content: center; gap: 5px; }
+.counter b { font-variant-numeric: tabular-nums; }
+.ornament { user-select: none; }
+.small-note { line-height: 1.7; }
+footer { line-height: 1.8; }
+.screen .panel { animation: panelArrival 1s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes panelArrival { from { opacity: 0; transform: translateY(20px) scale(.98); } to { opacity: 1; transform: none; } }
+@media (hover: none) { .tile:hover { transform: none; } }
+@media (max-width: 700px) {
+  main { padding-inline: 11px; }
+  nav { padding: 10px 12px; }
+  nav strong { max-width: 45%; }
+  .section { border-radius: 22px !important; }
+  .memory-gallery { grid-template-columns: repeat(auto-fit,minmax(145px,1fr)); gap: 12px; }
+  .memory-card img { height: 220px; }
+  .couple-gallery .memory-card img { height: 245px; }
+  .tile { padding: 17px 13px; }
+}
+@media (max-width: 380px) {
+  h1 { font-size: 2.35rem; }
+  h2 { font-size: 1.55rem; }
+  p { font-size: .98rem; }
+  nav button { padding: 8px 11px; }
+  .counter div { min-width: 62px; padding: 12px 8px; }
+  .counter b { font-size: 1.65rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .screen .panel, #site { animation: none; }
+}
+  </style>
+ </head>
+ <body>
+  <section class="screen" id="welcome">
+   <div class="panel glow">
+    <div class="eyebrow">
+     Yalnızca iki kişilik bir evren
+    </div>
+    <div class="ornament">
+     ✦ ✧ ✦
+    </div>
+    <h1>
+     Ayşe Şevval
+    </h1>
+    <p>
+     Bu küçük evren senin için hazırlandı.
+     <br/>
+     <span class="gold">
+      Her köşesinde bizim hikâyemizden bir iz var.
+     </span>
+     🤍
+    </p>
+    <div class="ornament">
+     ♡
+    </div>
+    <button id="enterBtn">
+     Hikâyemize gir ♥
+    </button>
+    <p class="small-note">
+     En güzel şeyler bazen küçük bir kapının ardında saklıdır.
+    </p>
+   </div>
+  </section>
+  <section class="screen hidden" id="gate">
+   <div class="panel">
+    <div class="eyebrow">
+     Bir hatıra, bir tarih, bir şifre
+    </div>
+    <h2>
+     Bizim özel günümüz…
+    </h2>
+    <p>
+     Takvimde sıradan bir gün gibi görünebilir. Ama bizim hikâyemizin başladığı günü hatırla. ❤️
+    </p>
+    <input aria-label="Özel gün şifresi" id="password" inputmode="numeric" placeholder="GG.AA.YYYY"/>
+    <br/>
+    <button id="unlock">
+     Kapıyı aç 🤍
+    </button>
+    <p aria-live="polite" class="gold" id="gateError">
+    </p>
+   </div>
+  </section>
+  <div class="hidden" id="site">
+   <nav>
+    <strong>
+     Bizim Hikâyemiz 🤍
+    </strong>
+    <span id="musicStatus">
+     Müzik: başlatılmayı bekliyor
+    </span>
+    <button id="musicToggle">
+     ♫ Müziği başlat
+    </button>
+   </nav>
+   <main>
+    <section class="section center">
+     <div class="eyebrow">
+      Zamanın içinden geçen güzel şey
+     </div>
+     <h2>
+      10.12.2026'dan beri…
+     </h2>
+     <div class="counter" id="counter">
+     </div>
+     <p class="muted">
+      Her saniyesi ayrı bir anı. ❤️
+     </p>
+    </section>
+    <section class="section">
+     <div class="eyebrow">
+      Birlikte çekildiğimiz fotoğraflar
+     </div>
+     <h2>
+      Anılarımız 🤍
+     </h2>
+     <p class="center muted">
+      Bazı anlar fotoğrafa sığar; hissettirdikleri ise kocaman kalır.
+     </p>
+     <div class="memory-gallery couple-gallery">
+      <figure class="memory-card">
+       <img alt="Birlikte çekildiğiniz ilk anı" loading="lazy" src="ayse_sevval_cift_1_4.png"/>
+       <figcaption>
+        Birlikte biriktirdiğimiz güzel anılardan biri 🤍
+       </figcaption>
+      </figure>
+      <figure class="memory-card">
+       <img alt="Birlikte çekildiğiniz ikinci anı" loading="lazy" src="ayse_sevval_cift_2_3-2.png"/>
+       <figcaption>
+        Yan yana olamasak da aynı hikâyedeyiz 💗
+       </figcaption>
+      </figure>
+      <figure class="memory-card">
+       <img alt="Siyah beyaz birlikte fotoğrafınız" loading="lazy" src="ayse_sevval_siyah_beyaz_satafatli.jpg"/>
+       <figcaption>
+        Zamansız bir kare, bize ait bir anı 🖤
+       </figcaption>
+      </figure>
+     </div>
+    </section>
+    <section class="section">
+     <div class="eyebrow">
+      Birinci sayfa · Başlangıç
+     </div>
+     <h2>
+      Birbirimize açılan ilk sayfa 🤍
+     </h2>
+     <p class="letter">
+      Sen hayatıma girdiğinden beri bazı şeyler daha güzel hissettiriyor. Bazen bir mesajın, bazen sesin, bazen de sadece orada olduğunu bilmek yetiyor. Yanında kendim gibi olabildiğim, gülebildiğim ve içimin rahat ettiği bir yer gibisin.
 
 Aklından geçenleri, seni mutlu edenleri ya da canını sıkanları benimle paylaşmanı isterim. Her zaman aynı fikirde olmak zorunda değiliz; birbirimizi dinlememiz ve dürüst olmamız yeter.
 
-Birbirimizi sevdiğimiz kadar, birbirimizin sınırlarına ve duygularına da özen gösterelim. Bir şey canımızı acıttığında konuşalım, anlamaya çalışalım ve gerekiyorsa davranışlarımızı değiştirelim. Benim istediğim, ikimizin de yanında değerli ve güvende hissetmesi.</p></section>
-<section class="section"><div class="eyebrow">Dördüncü sayfa</div><h2>Bizim aşkımız biraz da komedi 😂</h2><p class="letter">Seninle saçmalamayı, gülmeyi, birbirimize takılmayı seviyorum. Bazen en güzel anımızın hiçbir planı olmayan, ikimizin de kahkahaya boğulduğu küçücük bir an olması çok güzel.</p></section>
-<section class="section"><div class="eyebrow">Beşinci sayfa</div><h2>Paşam &amp; Gülüm</h2><div class="grid"><div class="tile"><h2>PAŞAM</h2><small>Senin bana ilk seslenişin</small></div><div class="tile"><h2>GÜLÜM</h2><small>Benim sana seslenişim</small></div></div><p class="center">Seninle sıradan bir gün bile benim için güzel bir anıya dönüşüyor. ❤️‍🔥</p></section>
-<section class="section"><div class="eyebrow">Altıncı sayfa</div><h2>Hiç beklemediğin anda…</h2><p class="center">Sayfayı gezerken küçük sürprizler karşına çıkacak. Hazır ol. 🤍</p><div class="grid"><div class="tile">Şu an ekrana bakan hanımefendi… Çok güzelsiniz. Evet, size söylüyorum. Biraz daha gülümserseniz bu siteyi yapan kişinin aklı tamamen sizde kalacak. 🤍</div><div class="tile">Bazen sana ne kadar değer verdiğimi anlatacak kelime bulamıyorum. Hayatımda olman benim için gerçekten çok güzel. ❤️</div><div class="tile">Ya sen nasıl bir şeysin? Hem bu kadar güzel hem bu kadar tatlı nasıl olabiliyorsun? 😂</div><div class="tile">Moralin bozulduğunda keşke yanında olabilsem. Hep mutlu olmanı istiyorum. 💝</div><div class="tile">Bugün de seni seviyorum, dün de seviyordum, yarın da sevmek istiyorum. ♥️</div><div class="tile">Bazen konuşmaya bile gerek yok, yanımda olman yeter. ❤️‍🩹</div><div class="tile">Seninle konuşurken zamanın nasıl geçtiğini anlamıyorum. 😂</div><div class="tile">İyi ki 10.12.2026'da yollarımız kesişmiş. 💓</div><div class="tile">Bu siteyi hazırlarken en çok yüzündeki gülümsemeyi hayal ettim. ❤️‍🔥</div><div class="tile">Seninle daha çok anı biriktirmek, daha çok gülmek istiyorum. 🤍</div></div></section>
-<section class="section"><div class="eyebrow">Yedinci sayfa</div><h2>Kahve gözlüm, sende sevdiğim o kadar çok şey var ki… 🤎</h2><p class="letter">Sana bazen seni neden bu kadar çok sevdiğimi anlatmak istiyorum ama nereden başlayacağımı bile bilmiyorum.
+Birbirimizi sevdiğimiz kadar, birbirimizin sınırlarına ve duygularına da özen gösterelim. Bir şey canımızı acıttığında konuşalım, anlamaya çalışalım ve gerekiyorsa davranışlarımızı değiştirelim. Benim istediğim, ikimizin de yanında değerli ve güvende hissetmesi.
+     </p>
+    </section>
+    <section class="section">
+     <div class="eyebrow">
+      İkinci sayfa · Gülümseten tarafımız
+     </div>
+     <h2>
+      Bizim aşkımız biraz da komedi 😂
+     </h2>
+     <p class="letter">
+      Seninle saçmalamayı, gülmeyi, birbirimize takılmayı seviyorum. Bazen en güzel anımızın hiçbir planı olmayan, ikimizin de kahkahaya boğulduğu küçücük bir an olması çok güzel.
+     </p>
+     <div class="grid">
+      <div class="tile">
+       Ciddiyet mi? Biz onu bazen misafirliğe çağırıyoruz. 😂
+      </div>
+      <div class="tile">
+       Birbirimize takılmadan geçen gün olursa takvimden şüphelenelim. 😄
+      </div>
+     </div>
+    </section>
+    <section class="section">
+     <div class="eyebrow">
+      Üçüncü sayfa · Bize ait kelimeler
+     </div>
+     <h2>
+      Paşam &amp; Gülüm
+     </h2>
+     <div class="grid">
+      <div class="tile">
+       <h2>
+        PAŞAM
+       </h2>
+       <small>
+        Senin bana ilk seslenişin
+       </small>
+      </div>
+      <div class="tile">
+       <h2>
+        GÜLÜM
+       </h2>
+       <small>
+        Benim sana seslenişim
+       </small>
+      </div>
+     </div>
+     <p class="center">
+      Bazen küçücük bir kelime, kocaman bir gülümseme demek. ❤️
+     </p>
+    </section>
+    <section class="section">
+     <div class="eyebrow">
+      Dördüncü sayfa · Minik sürprizler
+     </div>
+     <h2>
+      Hiç beklemediğin anda… ✨
+     </h2>
+     <p class="center">
+      Aşağıdaki kutuların her birinde sana ayrılmış küçük bir not var.
+     </p>
+     <div class="grid">
+      <div class="tile">
+       Şu an ekrana bakan hanımefendi… Çok güzelsiniz. Evet, size söylüyorum. Biraz daha gülümserseniz bu siteyi yapan kişinin aklı tamamen sizde kalacak. 🤍
+      </div>
+      <div class="tile">
+       Bazen sana ne kadar değer verdiğimi anlatacak kelime bulamıyorum. Hayatımda olman benim için gerçekten çok güzel. ❤️
+      </div>
+      <div class="tile">
+       Ya sen nasıl bir şeysin? Hem bu kadar güzel hem bu kadar tatlı nasıl olabiliyorsun? 😂
+      </div>
+      <div class="tile">
+       Moralin bozulduğunda keşke yanında olabilsem. Hep mutlu olmanı istiyorum. 💝
+      </div>
+      <div class="tile">
+       Bugün de seni seviyorum, dün de seviyordum, yarın da sevmek istiyorum. ♥️
+      </div>
+      <div class="tile">
+       Bazen konuşmaya bile gerek yok, yanında olduğunu bilmek yeter. ❤️
+      </div>
+      <div class="tile">
+       Seninle konuşurken zamanın nasıl geçtiğini anlamıyorum. 😂
+      </div>
+      <div class="tile">
+       İyi ki 10.12.2026'da yollarımız kesişmiş. 💓
+      </div>
+      <div class="tile">
+       Bu siteyi hazırlarken en çok yüzündeki gülümsemeyi hayal ettim. ❤️‍🔥
+      </div>
+      <div class="tile">
+       Seninle daha çok anı biriktirmek, daha çok gülmek istiyorum. 🤍
+      </div>
+     </div>
+    </section>
+    <section class="section">
+     <div class="eyebrow">
+      Beşinci sayfa · Sevdiğim ayrıntılar
+     </div>
+     <h2>
+      Kahve gözlüm, sende sevdiğim o kadar çok şey var ki… 🤎
+     </h2>
+     <p class="letter">
+      Sana bazen seni neden bu kadar çok sevdiğimi anlatmak istiyorum ama nereden başlayacağımı bile bilmiyorum.
 
 İlgini seviyorum, bana verdiğin güveni seviyorum. Beni önemsemeni, küçücük şeylerle bile bana değerli olduğumu hissettirmeyi bilmeni seviyorum.
 
-Ama ben sende sadece güzel huylarını sevmiyorum ki… Sinirlendiğin zamanları da, kızdığın zamanları da, güldüğün zamanları da, bana olan aşkını da seviyorum. Kısacası senin her hâlini seviyorum.
+Ama ben sende sadece güzel huylarını sevmiyorum ki… Sinirlendiğin zamanları da, kızdığın zamanları da, güldüğün zamanları da, bana olan sevgini de seviyorum. Kısacası senin her hâlini seviyorum.
 
-En çok da ne olursa olsun hemen gitmemeni, birbirimize kızsak bile birbirimizden vazgeçmememizi istiyorum.
+En çok da ne olursa olsun hemen gitmemeni, birbirimize kızsak bile birbirimizi anlamaya çalışmamızı istiyorum.
 
 Bir de şu güzelliğin yok mu… Bazen sana bakınca ne diyeceğimi unutuyorum. 😂
 
-Belki her zaman en güzel cümleleri kuramam ama şunu bilmeni istiyorum: Benim için çok özelsin. Seni çok seviyorum. ❤️</p></section>
-<section class="section center"><div class="eyebrow">Sekizinci sayfa</div><h2>Sanal Sarılma 🥹</h2><p>Gel buraya güzelim… Ekranın bu tarafında seni düşündükçe yüzü gülen biri var. Şimdi gözlerini kapat, sana sımsıkı sarıldığımı hayal et. Bir gün bu sarılma sadece hayalden ibaret olmayacak. ❤️</p><button class="hug">Sarılmayı kabul ediyorum 🥹</button></section>
-<section class="section"><div class="eyebrow">Dokuzuncu sayfa</div><h2>Gülümseme molası 😂</h2><div class="grid"><div class="tile">Gülümsemeniz rica olunur. Bu sitede somurtmak yasaktır. Ceza: 1000 sevgi mesajı. 😂<br><button class="smile">Tamam, gülümsedim 😂</button></div><div class="tile">Şu an seni öpmek için ekranı geçmeye çalışan biri var. Başarısız oldu. 😭❤️<br><button class="smile">Ben de seni öpmek istiyorum 🥹</button></div><div class="tile">Acil duyuru: Birisi seni şu anda çok özlüyor. Kim olduğunu tahmin et. 🤍<br><button class="smile">Ben de onu çok özledim ❤️</button></div></div><p class="center muted">Cevabının ekran görüntüsünü bana atmayı unutma. ❤️</p></section>
-<section class="section center"><div class="eyebrow">Onuncu sayfa</div><h2>Bizim küçük evrenimiz</h2><p>Bu koca evrende milyarlarca insan var. Ama benim en güzel tesadüfüm sensin. ❤️‍🔥</p><div id="universe" style="font-size:3rem;cursor:pointer" role="button" tabindex="0">♡</div><small>Kalbe dokun.</small></section>
-<section class="section"><div class="eyebrow">Küçük Mehmet</div><h2>Bir zamanlar ben… 😂</h2><p class="center">Şimdiki hâlime gelene kadar arşivden birkaç kanıt. 😄</p><div class="memory-gallery"><figure class="memory-card"><img src="küçük-mehmet/gül-bahçesi.jpg" alt="Güllerin arasında çocukluk fotoğrafım" loading="lazy"><figcaption>Güllerin arasında küçük Mehmet 🌹</figcaption></figure><figure class="memory-card"><img src="küçük-mehmet/birinci-sinif.jpg" alt="Birinci sınıf fotoğrafım" loading="lazy"><figcaption>1. sınıf: daha dünyadan haberim yok 😂</figcaption></figure><figure class="memory-card"><img src="küçük-mehmet/dorduncu-sinif-1.jpg" alt="Dördüncü sınıf fotoğrafım" loading="lazy"><figcaption>4. sınıf arşivinden bir kare</figcaption></figure><figure class="memory-card"><img src="küçük-mehmet/dorduncu-sinif-2.jpg" alt="Dördüncü sınıftan ikinci fotoğrafım" loading="lazy"><figcaption>4. sınıf: karakter gelişimi sürüyor 😎</figcaption></figure><figure class="memory-card"><img src="küçük-mehmet/sunnet.jpg" alt="Sünnet kutlamasından çocukluk fotoğrafım" loading="lazy"><figcaption>Sünnet günüm 😊</figcaption></figure></div></section><section class="section"><div class="eyebrow">On birinci sayfa</div><h2>İçimde Kalmasın İstediklerim…</h2><p class="letter">Bazen sana kırıldığımda hemen söyleyemiyorum. İçime atıyorum, susuyorum. Ama bilmeni isterim ki sana kırıldığım anlarda bile seni ne kadar özlediğimi değiştiremiyorum.
+Belki her zaman en güzel cümleleri kuramam ama şunu bilmeni istiyorum: Benim için çok özelsin. Seni çok seviyorum. ❤️
+     </p>
+    </section>
+    <section class="section center">
+     <div class="eyebrow">
+      Altıncı sayfa · Uzaklara rağmen
+     </div>
+     <h2>
+      Sanal Sarılma 🥹
+     </h2>
+     <p>
+      Gel buraya… Ekranın bu tarafında seni düşündükçe yüzü gülen biri var. Şimdi gözlerini kapat, sana sımsıkı sarıldığımı hayal et. Bir gün bu sarılma sadece hayalden ibaret olmayacak. ❤️
+     </p>
+     <button class="hug">
+      Sarılmayı kabul ediyorum 🥹
+     </button>
+    </section>
+    <section class="section">
+     <div class="eyebrow">
+      Yedinci sayfa · Gülümseme molası
+     </div>
+     <h2>
+      Gülümseme molası 😂
+     </h2>
+     <div class="grid">
+      <div class="tile">
+       Gülümsemeniz rica olunur. Bu sitede somurtmak yasaktır. Ceza: 1000 sevgi mesajı. 😂
+       <br/>
+       <button class="smile">
+        Tamam, gülümsedim 😂
+       </button>
+      </div>
+      <div class="tile">
+       Şu an seni öpmek için ekranı geçmeye çalışan biri var. Başarısız oldu. 😭❤️
+       <br/>
+       <button class="smile">
+        Ben de gülümsedim 🥹
+       </button>
+      </div>
+      <div class="tile">
+       Acil duyuru: Birisi seni şu anda çok özlüyor. Kim olduğunu tahmin et. 🤍
+       <br/>
+       <button class="smile">
+        Ben de onu özledim ❤️
+       </button>
+      </div>
+     </div>
+     <p class="center muted">
+      Cevabının ekran görüntüsünü bana atmayı unutma. ❤️
+     </p>
+    </section>
+    <section class="section center">
+     <div class="eyebrow">
+      Sekizinci sayfa · Bizim evrenimiz
+     </div>
+     <h2>
+      Bizim küçük evrenimiz
+     </h2>
+     <p>
+      Bu koca evrende milyarlarca insan var. Ama benim en güzel tesadüfüm sensin. ❤️‍🔥
+     </p>
+     <div aria-label="Kalbe dokun" id="universe" role="button" tabindex="0">
+      ♡
+     </div>
+     <p class="small-note">
+      Kalbe dokun.
+     </p>
+    </section>
+    <section class="section">
+     <div class="eyebrow">
+      Küçük Mehmet · Arşivden
+     </div>
+     <h2>
+      Bir zamanlar ben… 😂
+     </h2>
+     <p class="center">
+      Şimdiki hâlime gelene kadar arşivden birkaç kanıt. 😄
+     </p>
+     <div class="memory-gallery">
+      <figure class="memory-card">
+       <img alt="Güllerin arasında çocukluk fotoğrafı" loading="lazy" src="küçük-mehmet/gül-bahçesi.jpg"/>
+       <figcaption>
+        Güllerin arasında küçük Mehmet 🌹
+       </figcaption>
+      </figure>
+      <figure class="memory-card">
+       <img alt="Birinci sınıf fotoğrafı" loading="lazy" src="küçük-mehmet/birinci-sinif.jpg"/>
+       <figcaption>
+        1. sınıf: daha dünyadan haberim yok 😂
+       </figcaption>
+      </figure>
+      <figure class="memory-card">
+       <img alt="Dördüncü sınıf fotoğrafı" loading="lazy" src="küçük-mehmet/dorduncu-sinif-1.jpg"/>
+       <figcaption>
+        4. sınıf arşivinden bir kare
+       </figcaption>
+      </figure>
+      <figure class="memory-card">
+       <img alt="Dördüncü sınıftan ikinci fotoğraf" loading="lazy" src="küçük-mehmet/dorduncu-sinif-2.jpg"/>
+       <figcaption>
+        4. sınıf: karakter gelişimi sürüyor 😎
+       </figcaption>
+      </figure>
+      <figure class="memory-card">
+       <img alt="Çocukluk kutlama fotoğrafı" loading="lazy" src="küçük-mehmet/sunnet.jpg"/>
+       <figcaption>
+        Eski günlerden bir kare 😊
+       </figcaption>
+      </figure>
+     </div>
+    </section>
+    <section class="section">
+     <div class="eyebrow">
+      Dokuzuncu sayfa · İçimde kalmasın
+     </div>
+     <h2>
+      İçimde Kalmasın İstediklerim…
+     </h2>
+     <p class="letter">
+      Bazen sana kırıldığımda hemen söyleyemiyorum. İçime atıyorum, susuyorum. Ama bilmeni isterim ki sana kırıldığım anlarda bile seni ne kadar özlediğim değişmiyor.
 
 Sen yazmadığında günümde bir şey eksikmiş gibi hissediyorum. Telefonuma bakıyorum, senden bir mesaj gelmiş mi diye merak ediyorum. Çünkü seninle konuşmak, günümün en güzel parçalarından biri.
 
 Bazen tartışabiliriz, birbirimizi istemeden kırabiliriz. Ama ben hiçbir zaman aramızdaki güzel şeylerin bir tartışmayla kaybolmasını istemiyorum. Seni kırdığımı fark ettiğimde gurur yapıp beklemek yerine yanına gelmek, gönlünü almak ve seni üzdüğüm için özür dilemek isterim.
 
-Çünkü sana kıyamıyorum. Sesinin düşmesine, moralinin bozulmasına, benden dolayı üzülmene bile üzülüyorum.
-
 Sen de beni kırdığında hemen vazgeçmek istemiyorum. Konuşalım, birbirimizi anlayalım, hatalarımızı düzeltelim istiyorum. Benim için önemli olan kimin haklı çıktığı değil, birbirimizi kaybetmeden sorunlarımızı çözebilmemiz.
 
 Belki her zaman söylemiyorum ama seni çok özlüyorum. Bazen tek istediğim, bütün kırgınlıkları bir kenara bırakıp seninle güzelce konuşmak.
 
-Ben seni sadece güzel günlerimizde değil, zorlandığımız zamanlarda da sevmek ve sevgimizi birlikte korumak istiyorum. ❤️</p></section>
-<section class="section center"><div class="eyebrow">On ikinci sayfa</div><h2>Birinci yılımızda açılmak üzere…</h2><p>10.12.2027</p><div id="anniversary" class="counter"></div><p id="anniversaryMsg">Bu mektup birinci yıl dönümümüzde açılacak. 💝</p><button id="futureLetter" disabled>Gelecekteki mektubunu aç</button><p id="futureText" class="hidden">Bir yılı birlikte geride bıraktık. Güldüğümüz, öğrendiğimiz, bazen zorlandığımız ama birbirimizi anlamaya çalıştığımız nice anı biriktirdik. Gelecekte de birbirimize dürüst, nazik ve sevgi dolu davranalım. Birlikte büyüyelim, birlikte yeni sayfalar yazalım. Seni çok seviyorum. ❤️</p></section>
-<section class="section center"><div class="eyebrow">On üçüncü sayfa</div><h2>Kalpleri yakala 💝</h2><p>10 puan topla, sonunda seni çok güzel bir sürpriz bekliyor.</p><div class="counter"><div><b id="score">0</b><small>PUAN</small></div></div><button id="heartGame">♡ Kalbi yakala</button><p id="gamePrize" class="hidden">Oyunu kazandın ama benim kalbimi zaten çoktan kazanmıştın. 💗<br><strong style="font-size:2rem;letter-spacing:.1em">GÖNLÜMÜN SULTANI</strong></p></section>
-<section class="section center"><div class="eyebrow">On dördüncü sayfa</div><h2>Neden iyi ki sen?</h2><p>Sen benim en güzel tesadüfümsün.</p><p>En güzel heyecanım, en tatlı huzurumsun.</p><p>Bazen bir mesajın bile bütün günümü güzelleştiriyor.</p><p>Çünkü ben bu hikâyede başka kimseyi değil, seni istiyorum.</p><h2 class="heart">İYİ Kİ SEN. 💗</h2></section>
-
-<section class="section center"><div class="eyebrow">Aşk Hattı</div><h2>Acil Durum Merkezi 🚨</h2><p>Hangi servise ihtiyacın varsa düğmeye bas. Hepsinin çözümü aynı: biraz konuşmak, bolca gülmek. 😂</p><div class="grid"><button class="service" data-message="Özlem hattı: Şu an bir adet kocaman özlem bildirimi aldık. ❤️">Özlem hattı</button><button class="service" data-message="Saçmalama hattı: Ciddiyet geçici olarak devre dışı. 😂">Saçmalama hattı</button><button class="service" data-message="Kıskançlık alarmı: Sakin ol, kalbimdeki koltuk senin. 🤍">Kıskançlık alarmı</button><button class="service" data-message="Acil gülme servisi: Bir gülümseme rica ediyoruz. 😄">Acil gülme servisi</button><button class="service" data-message="Gece 3 düşünceleri hattı: Yine birbirimizi düşünüyoruz, şaşırmadık. 🌙">Gece 3 düşünceleri</button></div></section>
-<section class="section"><div class="eyebrow">Bugün Roller Değişti!</div><h2>Şimdi sıra bende değil sende 😄</h2><p>Bugün roller değişti: sen benim yerime geç, ben de senin yerine. Bakalım kim daha çok gülecek?</p><div class="grid"><div class="tile">Sen: “Neredesin?”<br>Ben: “Kalbinde konum açık, oradayım.” 😂</div><div class="tile">Ben: “Bir şey mi oldu?”<br>Sen: “Yok.”<br>Ben: “Bu ‘yok’un açıklaması kaç sayfa?” 😅</div><div class="tile">Sen: “Uyuyorum.”<br>Ben: “İyi geceler.”<br>İkimiz de 40 dakika daha çevrim içiyiz. 🌙</div></div></section>
-<section class="section center"><div class="eyebrow">Kötü Gün Kurtarıcısı</div><h2>Bugün biraz yorulduysan… 🤍</h2><p>Her şeyi hemen çözmek zorunda değilsin. Biraz dinlen, nefes al. Güzel şeyler de zor günler de gelip geçer. Ben seni dinlemek için buradayım.</p><button id="badDay">Bugünlük moral paketi 💗</button></section>
-<section class="section center"><div class="eyebrow">Mesafeyi Kapat</div><h2>Bir gün aynı yerde… ✨</h2><p>Bir gün mesajların yerini yan yana edilen sohbetler, ekranın yerini gerçek bir gülümseme alacak. O güne kadar birbirimize sabırla, güvenle ve güzel sözlerle eşlik edelim.</p><button id="distanceBtn">Geleceğe küçük bir not gönder 💌</button><p class="hidden" id="distanceNote">Not: Bu mesafe hikâyemizin tamamı değil, sadece bir bölümü. 🤍</p></section>
-<section class="section center"><div class="eyebrow">Son sayfa</div><h2>Güzelim…</h2><p>Bütün bu sayfaları senin için hazırladım. Her birinde sana anlatmak istediğim başka bir duygum vardı.<br><br>Bazen güldürmek, bazen şaşırtmak, bazen de kalbine dokunmak istedim.<br><br>Ama en güzel kısmı daha bitmedi…</p><h1 class="heart">SENİ ÇOK SEVİYORUM. 💗</h1><p>Benimle bu hikâyenin sonraki sayfalarını da yazar mısın?</p><button id="endBtn">Hikâyemiz devam ediyor… 💝</button></section>
-</main><footer>Birlikte yazılacak daha çok sayfa var. 🤍</footer>
-</div>
-<div id="popup" class="popup hidden"><p id="popupText"></p><button id="popupClose">Tamam ❤️</button></div>
-<script>
-const START=new Date('2026-12-10T00:00:00');const ANNIVERSARY=new Date('2027-12-10T00:00:00');
+Ben seni sadece güzel günlerimizde değil, zorlandığımız zamanlarda da sevmek ve sevgimizi birlikte korumak istiyorum. ❤️
+     </p>
+    </section>
+    <section class="section center">
+     <div class="eyebrow">
+      Onuncu sayfa · Geleceğe bırakılan
+     </div>
+     <h2>
+      Birinci yılımızda açılmak üzere…
+     </h2>
+     <p>
+      10.12.2027
+     </p>
+     <div class="counter" id="anniversary">
+     </div>
+     <p id="anniversaryMsg">
+      Bu mektup birinci yıl dönümümüzde açılacak. 💝
+     </p>
+     <button disabled="" id="futureLetter">
+      Gelecekteki mektubunu aç
+     </button>
+     <p class="hidden" id="futureText">
+      Bir yılı birlikte geride bıraktık. Güldüğümüz, öğrendiğimiz, bazen zorlandığımız ama birbirimizi anlamaya çalıştığımız nice anı biriktirdik. Gelecekte de birbirimize dürüst, nazik ve sevgi dolu davranalım. Birlikte büyüyelim, birlikte yeni sayfalar yazalım. Seni çok seviyorum. ❤️
+     </p>
+    </section>
+    <section class="section center">
+     <div class="eyebrow">
+      On birinci sayfa · Küçük oyun
+     </div>
+     <h2>
+      Kalpleri yakala 💝
+     </h2>
+     <p>
+      10 puana ulaş, sonunda sana küçük bir not var.
+     </p>
+     <div class="counter">
+      <div>
+       <b id="score">
+        0
+       </b>
+       <small>
+        PUAN
+       </small>
+      </div>
+     </div>
+     <button id="heartGame">
+      ♡ Kalbi yakala
+     </button>
+     <p class="hidden" id="gamePrize">
+      Oyunu kazandın ama benim kalbimi zaten çoktan kazanmıştın. 💗
+      <br/>
+      <strong style="font-size:1.5rem;letter-spacing:.1em">
+       GÖNLÜMÜN SULTANI
+      </strong>
+     </p>
+    </section>
+    <section class="section center">
+     <div class="eyebrow">
+      On ikinci sayfa · Neden iyi ki sen?
+     </div>
+     <h2>
+      Sen benim en güzel tesadüfümsün.
+     </h2>
+     <p>
+      En güzel heyecanım, en tatlı huzurumsun.
+     </p>
+     <p>
+      Bazen bir mesajın bile bütün günümü güzelleştiriyor.
+     </p>
+     <p>
+      Çünkü ben bu hikâyede başka kimseyi değil, seni istiyorum.
+     </p>
+     <h2 class="gold">
+      İYİ Kİ SEN. 💗
+     </h2>
+    </section>
+    <section class="section center">
+     <div class="eyebrow">
+      Acil bağlantı · Kalpten kalbe
+     </div>
+     <h2>
+      Aşk Hattı 💌
+     </h2>
+     <h3>
+      Acil Durum Merkezi 🚨
+     </h3>
+     <p>
+      Hangi servise ihtiyacın varsa düğmeye bas. Hepsinin çözümü aynı: biraz konuşmak, bolca gülmek. 😂
+     </p>
+     <div class="choice">
+      <button class="service" data-message="Özledim seni. Biraz konuşalım mı? ❤️">
+       Özlem hattı
+      </button>
+      <button class="service" data-message="Bugün biraz saçmalama kontenjanımızı dolduralım. 😂">
+       Saçmalama hattı
+      </button>
+      <button class="service" data-message="Kıskançlık alarmı çaldı! Şaka bir yana, güven her şeyden önemli. 😄">
+       Kıskançlık alarmı
+      </button>
+      <button class="service" data-message="Acil gülme servisi: Bir gülümseme alabilir miyim? 😂">
+       Acil gülme servisi
+      </button>
+      <button class="service" data-message="Gece 3 düşünceleri başladıysa biraz dinlenme zamanı. 🌙">
+       Gece 3 düşünceleri
+      </button>
+     </div>
+     <p aria-live="polite" id="serviceResult">
+     </p>
+    </section>
+    <section class="section">
+     <div class="eyebrow">
+      Biraz rol değişikliği
+     </div>
+     <h2>
+      Bugün Roller Değişti! 😄
+     </h2>
+     <p>
+      Şimdi sıra bende değil sende. Bugün roller değişti: sen benim yerime geç, ben de senin yerine. Bakalım kim daha çok gülecek?
+     </p>
+     <div class="grid">
+      <div class="tile">
+       Sen: “Neredesin?”
+       <br/>
+       Ben: “Kalbinde konum açık, oradayım.” 😂
+      </div>
+      <div class="tile">
+       Ben: “Bir şey mi oldu?”
+       <br/>
+       Sen: “Yok.”
+       <br/>
+       Ben: “Bu ‘yok’un açıklaması kaç sayfa?” 😅
+      </div>
+      <div class="tile">
+       Sen: “Uyuyorum.”
+       <br/>
+       Ben: “İyi geceler.”
+       <br/>
+       İkimiz de 40 dakika daha çevrim içiyiz. 🌙
+      </div>
+     </div>
+    </section>
+    <section class="section center">
+     <div class="eyebrow">
+      Küçük bir mola
+     </div>
+     <h2>
+      Kötü Gün Kurtarıcısı 🤍
+     </h2>
+     <p>
+      Bugün biraz yorulduysan… Her şeyi hemen çözmek zorunda değilsin. Biraz dinlen, nefes al. Güzel şeyler de zor günler de gelip geçer. Ben seni dinlemek için buradayım.
+     </p>
+     <button id="moodButton">
+      Bugünlük moral paketi 💗
+     </button>
+     <p aria-live="polite" id="moodResult">
+     </p>
+    </section>
+    <section class="section center">
+     <div class="eyebrow">
+      Bir gün, aynı yerde
+     </div>
+     <h2>
+      Mesafeyi Kapat ✨
+     </h2>
+     <p>
+      Bir gün mesajların yerini yan yana edilen sohbetler, ekranın yerini gerçek bir gülümseme alacak. O güne kadar birbirimize sabırla, güvenle ve güzel sözlerle eşlik edelim.
+     </p>
+     <button id="distanceButton">
+      Geleceğe küçük bir not gönder 💌
+     </button>
+     <p aria-live="polite" id="distanceResult">
+     </p>
+     <div class="divider">
+     </div>
+     <p class="small-note">
+      Bu mesafe hikâyemizin tamamı değil, sadece bir bölümü. 🤍
+     </p>
+    </section>
+    <section class="screen">
+     <div class="panel glow">
+      <div class="eyebrow">
+       Son sayfa · Ama son değil
+      </div>
+      <div class="ornament">
+       ✦ ♡ ✦
+      </div>
+      <h1>
+       Güzelim…
+      </h1>
+      <p>
+       Bütün bu sayfaları senin için hazırladım. Her birinde sana anlatmak istediğim başka bir duygum vardı.
+      </p>
+      <p>
+       Bazen güldürmek, bazen şaşırtmak, bazen de kalbine dokunmak istedim.
+      </p>
+      <p>
+       Ama en güzel kısmı daha bitmedi…
+      </p>
+      <h2 class="gold">
+       SENİ ÇOK SEVİYORUM. 💗
+      </h2>
+      <p>
+       Benimle bu hikâyenin sonraki sayfalarını da yazar mısın?
+      </p>
+      <div class="ornament">
+       ♡
+      </div>
+      <h3>
+       Hikâyemiz devam ediyor… 💝
+      </h3>
+      <p>
+       Birlikte yazılacak daha çok sayfa var. 🤍
+      </p>
+      <button id="finalButton">
+       Hikâyemizi yeniden yaşa ❤️
+      </button>
+     </div>
+    </section>
+   </main>
+   <footer>
+    Mehmet &amp; Şevval · İki kişilik küçük bir evren 🤍
+   </footer>
+  </div>
+  <div aria-live="polite" class="popup hidden" id="popup" role="dialog">
+   <p id="popupText">
+   </p>
+   <button id="popupClose">
+    Tamam 🤍
+   </button>
+  </div>
+  <div aria-hidden="true" class="scroll-progress" id="scrollProgress">
+  </div>
+  <button aria-label="Sayfanın başına dön" class="back-top" id="backTop" type="button">
+   ↑
+  </button>
+  <div aria-label="Fotoğraf görüntüleyici" aria-modal="true" class="lightbox" hidden="" id="photoLightbox" role="dialog">
+   <button aria-label="Fotoğrafı kapat" class="lightbox-close" id="lightboxClose" type="button">
+    ✕
+   </button>
+   <div>
+    <img alt="Büyütülmüş anı fotoğrafı" id="lightboxImage" src=""/>
+    <p class="lightbox-caption" id="lightboxCaption">
+    </p>
+   </div>
+  </div>
+  <audio id="audioPlayer" preload="none">
+  </audio>
+  <script>
+   "use strict";
 const $=id=>document.getElementById(id);
-$('enterBtn').onclick=()=>{$('welcome').classList.add('hidden');$('gate').classList.remove('hidden')};
-$('unlock').onclick=()=>{if($('password').value.trim()==='10.12.2026'){$('gate').classList.add('hidden');$('site').classList.remove('hidden');startCounter();startMusic();}else $('gateError').textContent='Bir kez daha düşün… Bizim özel günümüz. 🤍'};
-$('password').addEventListener('keydown',e=>{if(e.key==='Enter')$('unlock').click()});
-function updateCounter(){let ms=Math.max(0,Date.now()-START.getTime()),s=Math.floor(ms/1000),d=Math.floor(s/86400);s%=86400;let h=Math.floor(s/3600);s%=3600;let m= Math.floor(s/60);
-s%=60;
-
-$('counter').innerHTML=`
-<div><b>${d}</b><small>GÜN</small></div>
-<div><b>${h}</b><small>SAAT</small></div>
-<div><b>${m}</b><small>DAKİKA</small></div>
-<div><b>${s}</b><small>SANİYE</small></div>`;
-}
-
-let counterTimer;
-function startCounter(){
- updateCounter();
- clearInterval(counterTimer);
- counterTimer=setInterval(updateCounter,1000);
-}
-
-function updateAnniversary(){
- const now=new Date();
- const diff=ANNIVERSARY-now;
- if(diff<=0){
-  $('anniversary').innerHTML='<div><b>🎉</b><small>BİRİNCİ YILIMIZ</small></div>';
-  $('anniversaryMsg').textContent='Mektubun artık açılabilir. Nice güzel yıllarımıza. ❤️';
-  $('futureLetter').disabled=false;
-  return;
- }
- const days=Math.floor(diff/86400000);
- const hours=Math.floor(diff%86400000/3600000);
- const minutes=Math.floor(diff%3600000/60000);
- const seconds=Math.floor(diff%60000/1000);
- $('anniversary').innerHTML=`
- <div><b>${days}</b><small>GÜN</small></div>
- <div><b>${hours}</b><small>SAAT</small></div>
- <div><b>${minutes}</b><small>DAKİKA</small></div>
- <div><b>${seconds}</b><small>SANİYE</small></div>`;
-}
-setInterval(updateAnniversary,1000);
-updateAnniversary();
-
-$('futureLetter').onclick=()=>{
- if(Date.now()>=ANNIVERSARY.getTime()){
-  $('futureText').classList.remove('hidden');
-  $('futureLetter').classList.add('hidden');
-  celebrate();
- }
-};
-
+const show=el=>el.classList.remove("hidden");
+const hide=el=>el.classList.add("hidden");
+let popupTimer;
 function popup(message){
- $('popupText').textContent=message;
- $('popup').classList.remove('hidden');
+ $("popupText").textContent=message;show($("popup"));
+ clearTimeout(popupTimer);popupTimer=setTimeout(()=>hide($("popup")),6500);
 }
-$('popupClose').onclick=()=>{
- $('popup').classList.add('hidden');
-};
-
-function celebrate(){
- const symbols=['💗','🤍','🌸','💕','✨'];
- for(let i=0;i<25;i++){
-  const el=document.createElement('span');
-  el.className='spark';
-  el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
-  el.style.left=Math.random()*100+'vw';
-  el.style.top='-30px';
-  el.style.animationDelay=Math.random()*.8+'s';
-  document.body.appendChild(el);
-  setTimeout(()=>el.remove(),6000);
- }
+$("popupClose").addEventListener("click",()=>hide($("popup")));
+$("enterBtn").addEventListener("click",()=>{hide($("welcome"));show($("gate"));$("password").focus();});
+function unlockSite(){
+ if($("password").value.trim()==="10.12.2026"){
+  hide($("gate"));show($("site"));updateCounters();startMusic();window.scrollTo(0,0);
+ }else{$("gateError").textContent="Bu kapının şifresi bizim özel günümüz. Bir daha dene. 🤍";$("password").select();}
 }
-
-document.querySelectorAll('.hug').forEach(btn=>{
- btn.onclick=()=>{
-  celebrate();
-  popup('Sana ekranın bu tarafından kocaman bir sarılma gönderiyorum. 🤍');
- };
+$("unlock").addEventListener("click",unlockSite);
+$("password").addEventListener("keydown",e=>{if(e.key==="Enter")unlockSite();});
+function renderCounter(targetId,totalSeconds){
+ let seconds=Math.max(0,Math.floor(totalSeconds));
+ const days=Math.floor(seconds/86400);seconds%=86400;
+ const hours=Math.floor(seconds/3600);seconds%=3600;
+ const minutes=Math.floor(seconds/60);seconds%=60;
+ $(targetId).innerHTML=`<div><b>${days}</b><small>GÜN</small></div><div><b>${hours}</b><small>SAAT</small></div><div><b>${minutes}</b><small>DAKİKA</small></div><div><b>${seconds}</b><small>SANİYE</small></div>`;
+}
+function updateElapsed(){
+ const start=new Date(2026,11,10,0,0,0);
+ renderCounter("counter",(Date.now()-start.getTime())/1000);
+}
+function updateAnniversary(){
+ const target=new Date(2027,11,10,0,0,0);
+ const now=new Date();
+ renderCounter("anniversary",(target.getTime()-now.getTime())/1000);
+ if(now>=target){$("anniversaryMsg").textContent="Birinci yıl dönümümüz kutlu olsun! 💝";$("futureLetter").disabled=false;}
+}
+function updateCounters(){updateElapsed();updateAnniversary();}
+updateCounters();setInterval(updateCounters,1000);
+$("futureLetter").addEventListener("click",()=>{
+ if($("futureLetter").disabled)return;
+ show($("futureText"));$("futureLetter").textContent="Mektubun açıldı 💝";
 });
-
-document.querySelectorAll('.smile').forEach(btn=>{
- btn.onclick=()=>{
-  celebrate();
-  popup('Gülümsemen görevini başarıyla tamamladı. 😂💗');
- };
-});
-
-$('universe').onclick=()=>{
- $('universe').textContent='💗';
- celebrate();
- popup('Bu küçük evrenin en güzel yıldızı sensin. ✨');
-};
-$('universe').onkeydown=e=>{
- if(e.key==='Enter'||e.key===' '){
-  e.preventDefault();
-  $('universe').click();
- }
-};
-
 let score=0;
-$('heartGame').onclick=()=>{
- if(score<10){
-  score++;
-  $('score').textContent=score;
-  $('heartGame').textContent=score===10?'Kazandın! 💝':'♡ Kalbi yakala';
- }
- if(score===10){
-  $('gamePrize').classList.remove('hidden');
-  $('heartGame').disabled=true;
-  celebrate();
- }
-};
-
-document.querySelectorAll('.service').forEach(btn=>{
- btn.onclick=()=>{
-  popup(btn.dataset.message);
-  celebrate();
- };
+$("heartGame").addEventListener("click",()=>{
+ if(score>=10)return;score++;$("score").textContent=score;
+ $("heartGame").textContent=score>=10?"Kazandın! 💝":"♡ Bir kalp daha!";
+ if(score>=10){show($("gamePrize"));$("heartGame").disabled=true;popup("Kazandın! Ama benim kalbim zaten senindi. 💗");celebrate();}
 });
-
-$('badDay').onclick=()=>{
- popup('Bugün zor geçmiş olabilir. Ama her gün aynı olmak zorunda değil. Kendine biraz zaman ver. Sen değerlisin. 🤍');
- celebrate();
-};
-
-$('distanceBtn').onclick=()=>{
- $('distanceNote').classList.remove('hidden');
- celebrate();
-};
-
-$('endBtn').onclick=()=>{
- popup('Bu hikâyenin en güzel yanı, daha yazılacak sayfalarının olması. Seni çok seviyorum. 🤍');
- celebrate();
-};
-
+function sparkle(){
+ const item=document.createElement("span");item.className="spark";
+ item.textContent=["💗","✨","♡","🌸","💖","⭐"][Math.floor(Math.random()*6)];
+ item.style.left=Math.random()*95+"vw";item.style.top="-25px";
+ document.body.appendChild(item);setTimeout(()=>item.remove(),5100);
+}
+function celebrate(){for(let i=0;i<22;i++)setTimeout(sparkle,i*85);}
+document.querySelectorAll(".hug,.smile").forEach(btn=>btn.addEventListener("click",()=>{
+ celebrate();popup(btn.classList.contains("hug")?"Sana kocaman, sıcacık bir sarılma! 🥹❤️":"İşte bu gülümseme bütün siteye yeter! 😂💗");
+}));
+$("universe").addEventListener("click",()=>{$("universe").textContent="💗";$("universe").style.animation="shimmer 1s infinite";celebrate();popup("Bu küçük evrende en parlak yıldız sensin. ✨");});
+$("universe").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("universe").click();}});
+document.querySelectorAll(".service").forEach(btn=>btn.addEventListener("click",()=>{
+ $("serviceResult").textContent=btn.dataset.message;celebrate();animateSection(btn.closest(".section"));
+}));
+$("moodButton").addEventListener("click",()=>{
+ $("moodResult").textContent="Bugün kendine nazik davran. Biraz dinlen, güzel bir şarkı aç ve unutma: Yarın yeni bir gün. 🤍";
+ celebrate();animateSection($("moodButton").closest(".section"));
+});
+$("distanceButton").addEventListener("click",()=>{
+ $("distanceResult").textContent="Geleceğe not: Daha paylaşılacak çok kahkaha, anlatılacak çok hikâye ve biriktirilecek çok anımız var. 💌";
+ popup("Bu not geleceğe gönderildi. 💗");celebrate();
+});
+$("finalButton").addEventListener("click",()=>{window.scrollTo({top:0,behavior:"smooth"});});
+function animateSection(section){
+ if(!section)return;
+ section.classList.remove("flash-choice");void section.offsetWidth;section.classList.add("flash-choice");
+ setTimeout(()=>section.classList.remove("flash-choice"),5100);
+}
+document.querySelectorAll(".section").forEach(section=>{
+ section.addEventListener("click",e=>{
+  const button=e.target.closest("button");
+  if(button)animateSection(section);
+ });
+});
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("reveal-in");observer.unobserve(entry.target);}});
+},{threshold:.08});
+document.querySelectorAll(".section").forEach(section=>observer.observe(section));
 const tracks=[
- {name:'No.1 – Böyle İyi',src:'müzik/boyle-iyi.m4a'},
- {name:'Onur Can Özcan – İntihaşk',src:'müzik/inti-ask.m4a'},
- {name:'Yalın – Ki Sen',src:'müzik/ki-sen.m4a'},
- {name:'Yüzyüzeyken Konuşuruz – Ne Farkeder',src:'müzik/ne-farkeder.m4a'},
- {name:'Pinhani – Dünyadan Uzak',src:'müzik/dunyadan-uzak.m4a'}
+ {name:"Böyle İyi",src:"müzik/boyle-iyi.m4a"},
+ {name:"İntihaşk",src:"müzik/inti-ask.m4a"},
+ {name:"Ki Sen",src:"müzik/ki-sen.m4a"},
+ {name:"Ne Farkeder",src:"müzik/ne-farkeder.m4a"},
+ {name:"Dünyadan Uzak",src:"müzik/dunyadan-uzak.m4a"}
 ];
-
-const audio=new Audio();
-audio.preload='none';
-audio.volume=0;
-let last=-1;
-let enabled=false;
-let activeSection=-1;
-let fadeTimer=null;
-
-function chooseTrack(){
- let next;
- do{
-  next=Math.floor(Math.random()*tracks.length);
- }while(tracks.length>1&&next===last);
- last=next;
- return tracks[next];
-}
-
-function fadeToSection(){
- const sections=[...document.querySelectorAll('main .section')];
- let current=0;
- const middle=window.innerHeight/2;
- sections.forEach((section,i)=>{
-  const rect=section.getBoundingClientRect();
-  if(rect.top<=middle&&rect.bottom>=middle)current=i;
- });
- if(current!==activeSection){
-  activeSection=current;
-  playTrack();
- }
-}
-
-function playTrack(){
- if(!enabled)return;
- const track=chooseTrack();
- clearInterval(fadeTimer);
- audio.pause();
- audio.src=track.src;
- audio.load();
- audio.volume=0;
- $('musicStatus').textContent='Müzik: '+track.name;
+let trackIndex=-1;const audio=$("audioPlayer");
+function playNextTrack(){
+ let next;do{next=Math.floor(Math.random()*tracks.length);}while(tracks.length>1&&next===trackIndex);
+ trackIndex=next;audio.src=tracks[next].src;audio.load();
  audio.play().then(()=>{
-  let volume=0;
-  fadeTimer=setInterval(()=>{
-   volume=Math.min(0.35,volume+0.025);
-   audio.volume=volume;
-   if(volume>=0.35)clearInterval(fadeTimer);
-  },200);
+  $("musicStatus").textContent="♫ Şimdi çalıyor: "+tracks[next].name;
+  $("musicToggle").textContent="♫ Müziği durdur";
  }).catch(()=>{
-  $('musicStatus').textContent='Müzik başlatılamadı';
+  $("musicStatus").textContent="Müzik için düğmeye tekrar dokun";
+  $("musicToggle").textContent="♫ Müziği başlat";
  });
 }
-
 function startMusic(){
- if(enabled)return;
- enabled=true;
- $('musicToggle').textContent='♫ Müziği durdur';
- playTrack();
+ if(!audio.paused)return;
+ if(!audio.src){playNextTrack();return;}
+ audio.play().then(()=>{
+  $("musicToggle").textContent="♫ Müziği durdur";
+  $("musicStatus").textContent="♫ Şimdi çalıyor: "+tracks[trackIndex].name;
+ }).catch(()=>{$("musicStatus").textContent="Müzik için düğmeye tekrar dokun";});
 }
-
-function stopMusic(){
- enabled=false;
- clearInterval(fadeTimer);
- audio.pause();
- $('musicToggle').textContent='♫ Müziği başlat';
- $('musicStatus').textContent='Müzik durduruldu';
-}
-
-$('musicToggle').onclick=()=>{
- if(enabled)stopMusic();
- else startMusic();
-};
-
-audio.addEventListener('ended',()=>{
- if(enabled)playTrack();
+audio.addEventListener("ended",playNextTrack);
+audio.addEventListener("error",()=>{$("musicStatus").textContent="Şarkı dosyası bulunamadı; dosya adlarını kontrol et.";});
+$("musicToggle").addEventListener("click",()=>{
+ if(audio.paused){if(!audio.src)playNextTrack();else startMusic();}
+ else{audio.pause();$("musicToggle").textContent="♫ Müziği başlat";$("musicStatus").textContent="Müzik duraklatıldı";}
 });
 
-window.addEventListener('scroll',()=>{
- if(enabled)fadeToSection();
-},{passive:true});
+// Sayfa ilerleme çubuğu ve başa dönme düğmesi.
+const scrollProgress = $("scrollProgress");
+const backTop = $("backTop");
+function updatePageChrome() {
+  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+  scrollProgress.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+  backTop.classList.toggle("visible", window.scrollY > 500);
+}
+window.addEventListener("scroll", updatePageChrome, { passive: true });
+window.addEventListener("resize", updatePageChrome);
+updatePageChrome();
+backTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
-document.addEventListener('visibilitychange',()=>{
- if(document.hidden)audio.pause();
- else if(enabled)audio.play().catch(()=>{});
+// Galerideki fotoğraflar dokunulduğunda büyük görünür.
+const lightbox = $("photoLightbox");
+const lightboxImage = $("lightboxImage");
+const lightboxCaption = $("lightboxCaption");
+const lightboxClose = $("lightboxClose");
+let lastFocusedPhoto = null;
+function closeLightbox() {
+  lightbox.hidden = true;
+  lightboxImage.src = "";
+  if (lastFocusedPhoto) lastFocusedPhoto.focus();
+}
+document.querySelectorAll(".memory-card img").forEach((photo) => {
+  photo.tabIndex = 0;
+  photo.setAttribute("role", "button");
+  photo.setAttribute("aria-label", "Fotoğrafı büyüt");
+  function openPhoto() {
+    lastFocusedPhoto = photo;
+    lightboxImage.src = photo.currentSrc || photo.src;
+    lightboxImage.alt = photo.alt || "Anı fotoğrafı";
+    lightboxCaption.textContent = photo.closest("figure")?.querySelector("figcaption")?.textContent || "Bir anı 🤍";
+    lightbox.hidden = false;
+    lightboxClose.focus();
+  }
+  photo.addEventListener("click", openPhoto);
+  photo.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openPhoto();
+    }
+  });
 });
-
-</script>
-</body>
+lightboxClose.addEventListener("click", closeLightbox);
+lightbox.addEventListener("click", (event) => {
+  if (event.target === lightbox) closeLightbox();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !lightbox.hidden) closeLightbox();
+});
+  </script>
+ </body>
 </html>
+
